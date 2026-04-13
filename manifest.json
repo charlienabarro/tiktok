@@ -1,0 +1,87 @@
+{
+  "manifest_version": 3,
+  "name": "TikTok While ChatGPT Thinks",
+  "version": "0.2.0",
+  "description": "Switch away while ChatGPT, Codex, or Claude is generating, then return when it finishes.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoU6iiZGehO+crik4b6s3LrFOavy4VF5koNYIJ89KTuYG7ITU90BsKymr3Mm5WB1Tm1O8Krnjv6BkXfX/6tkxN5Z4rIXKxudjJtMWOCyhEUOZSHbsuwIrZ9//EK/AQ8JdeaksvMOeuQtR7dOVpelT1svvA9jQ4dV9h7lXI2lbYWR7ksu8Dvpgen+twJydonK/M2diMKbwstG0huzXpHnJZoauv2sIFcc9FJYPt6gbnbIAee4EzjyIfoKhPOPlhOShlRQ+iYIZCLY1eyYHC0FkR5XzngBjmXzIuVJHgePrub/gMKCMxZE3aRmfUOjcnC5L48LIu6XuM7nuBLkz2TRd/QIDAQAB",
+  "permissions": [
+    "alarms",
+    "nativeMessaging",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://claude.ai/*",
+    "https://www.tiktok.com/*",
+    "https://www.instagram.com/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "TikTok While ChatGPT Thinks"
+  },
+  "options_page": "options/options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "exclude_matches": [
+        "https://chatgpt.com/codex*"
+      ],
+      "js": [
+        "content/detector-core.js",
+        "content/chatgpt-detector.js",
+        "content/chatgpt-content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://chatgpt.com/codex*"
+      ],
+      "js": [
+        "content/detector-core.js",
+        "content/codex-detector.js",
+        "content/codex-content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://claude.ai/*"
+      ],
+      "js": [
+        "content/detector-core.js",
+        "content/claude-detector.js",
+        "content/claude-content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.tiktok.com/*"
+      ],
+      "js": [
+        "content/tiktok-content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.instagram.com/*"
+      ],
+      "js": [
+        "content/instagram-content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

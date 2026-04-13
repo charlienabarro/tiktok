@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TikTok While ChatGPT Thinks</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <h1>TikTok While ChatGPT Thinks</h1>
+      <label class="toggle-row" for="enabled-toggle">
+        <span>Master toggle</span>
+        <input id="enabled-toggle" type="checkbox" />
+      </label>
+
+      <label class="select-row" for="destination-select">
+        <span>Switch destination</span>
+        <select id="destination-select">
+          <option value="tiktok">TikTok</option>
+          <option value="instagram">Instagram</option>
+          <option value="custom">Custom URL</option>
+        </select>
+      </label>
+
+      <label class="custom-url-row is-hidden" id="custom-url-row" for="custom-url-input">
+        <span>Custom destination</span>
+        <input id="custom-url-input" type="url" placeholder="https://www.youtube.com/" />
+      </label>
+
+      <section class="status-card">
+        <p class="label">Current status</p>
+        <p id="status-text" class="status-text">Loading…</p>
+      </section>
+
+      <section class="targets-card">
+        <p class="label">AI Targets</p>
+        <label class="checkbox-row" for="chatgpt-enabled-toggle">
+          <span>ChatGPT web</span>
+          <input id="chatgpt-enabled-toggle" type="checkbox" />
+        </label>
+        <label class="checkbox-row" for="codex-enabled-toggle">
+          <span>Codex web</span>
+          <input id="codex-enabled-toggle" type="checkbox" />
+        </label>
+        <label class="checkbox-row" for="claude-enabled-toggle">
+          <span>Claude web</span>
+          <input id="claude-enabled-toggle" type="checkbox" />
+        </label>
+        <label class="checkbox-row" for="chatgpt-desktop-enabled-toggle">
+          <span>ChatGPT app</span>
+          <input id="chatgpt-desktop-enabled-toggle" type="checkbox" />
+        </label>
+        <label class="checkbox-row" for="codex-desktop-enabled-toggle">
+          <span>Codex app</span>
+          <input id="codex-desktop-enabled-toggle" type="checkbox" />
+        </label>
+      </section>
+
+      <section class="helper-card">
+        <p class="label">Desktop App Helper</p>
+        <p id="helper-status-text" class="helper-text">Checking helper…</p>
+      </section>
+
+      <div class="button-row">
+        <button id="test-switch-button" type="button">Test switch</button>
+        <button id="open-options-button" type="button" class="secondary">Open options</button>
+      </div>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

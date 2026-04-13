@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TikTok While ChatGPT Thinks Options</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <p class="eyebrow">Manifest V3 MVP</p>
+        <h1>TikTok While ChatGPT Thinks</h1>
+        <p class="subtitle">Tune the away/back timing and keep the site adapters ready for more AI apps later.</p>
+      </header>
+
+      <section class="card">
+        <h2>Core timing</h2>
+        <label>
+          <span>Delay before switching away (ms)</span>
+          <input id="switch-delay-ms" type="number" min="0" step="100" />
+        </label>
+        <label>
+          <span>Finish settle debounce (ms)</span>
+          <input id="finish-settle-ms" type="number" min="300" max="700" step="50" />
+        </label>
+        <label>
+          <span>Delay before switching back (ms)</span>
+          <input id="switch-back-delay-ms" type="number" min="0" step="100" />
+        </label>
+        <label>
+          <span>TikTok URL</span>
+          <input id="tiktok-url" type="url" />
+        </label>
+        <label>
+          <span>Instagram URL</span>
+          <input id="instagram-url" type="url" />
+        </label>
+        <label>
+          <span>Custom destination URL</span>
+          <input id="custom-destination-url" type="url" />
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>Behaviour</h2>
+        <label>
+          <span>Popup destination default</span>
+          <select id="destination-site">
+            <option value="tiktok">TikTok</option>
+            <option value="instagram">Instagram</option>
+            <option value="custom">Custom URL</option>
+          </select>
+        </label>
+        <label class="checkbox-row">
+          <input id="debug-mode" type="checkbox" />
+          <span>Debug mode</span>
+        </label>
+        <label class="checkbox-row">
+          <input id="pause-tiktok-on-return" type="checkbox" />
+          <span>Pause destination media on return</span>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>AI site adapters</h2>
+        <label class="checkbox-row">
+          <input id="chatgpt-enabled" type="checkbox" />
+          <span>ChatGPT web enabled</span>
+        </label>
+        <label class="checkbox-row">
+          <input id="codex-enabled" type="checkbox" />
+          <span>Codex web enabled</span>
+        </label>
+        <label class="checkbox-row">
+          <input id="claude-enabled" type="checkbox" />
+          <span>Claude web enabled</span>
+        </label>
+        <label class="checkbox-row">
+          <input id="chatgpt-desktop-enabled" type="checkbox" />
+          <span>ChatGPT desktop app enabled</span>
+        </label>
+        <label class="checkbox-row">
+          <input id="codex-desktop-enabled" type="checkbox" />
+          <span>Codex desktop app enabled</span>
+        </label>
+        <div class="future-sites">
+          <p>Future-ready placeholders</p>
+          <div class="future-row">
+            <span>Gemini</span>
+            <span>Not implemented yet</span>
+          </div>
+          <div class="future-row">
+            <span>Perplexity</span>
+            <span>Not implemented yet</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Desktop app helper</h2>
+        <p class="helper-copy">
+          The ChatGPT and Codex macOS apps need a native helper because Chrome extensions cannot inspect native app UI directly.
+        </p>
+        <p class="helper-copy">Build and install it from this repo:</p>
+        <pre class="command-block">cd /Users/charlienabarro/Desktop/Tiktok/native-host
+bash install_native_host.sh</pre>
+        <p class="helper-copy">
+          After installing, reload the extension and grant Accessibility permission to the helper if macOS prompts for it.
+        </p>
+      </section>
+
+      <footer class="footer">
+        <button id="save-button" type="button">Save options</button>
+        <p id="save-status">Changes are not saved yet.</p>
+      </footer>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
